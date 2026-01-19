@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Ava's Birthday</title>
+  <link rel="stylesheet" href="/css/styles.css?v=2">
+  <style>
+    .admin-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 24px;
+      min-height: 100vh;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .admin-header h1 {
+      font-size: 28px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logout-btn {
+      padding: 8px 16px;
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .logout-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .message-item {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .message-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .message-author {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    .message-date {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .message-content {
+      color: var(--text-light);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .message-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-edit {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .btn-delete {
+      background: #ff6b6b;
+      color: white;
+    }
+
+    .btn-save {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-cancel {
+      background: var(--text-muted);
+      color: white;
+    }
+
+    .edit-form {
+      display: none;
+    }
+
+    .edit-form.active {
+      display: block;
+    }
+
+    .edit-form input,
+    .edit-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--bg-dark);
+      border-radius: 6px;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    .edit-form textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .no-messages {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 40px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      padding: 16px 24px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--bg-card);
+      padding-bottom: 8px;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px 8px 0 0;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-light);
+      background: var(--bg-card);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      background: var(--bg-card);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Question styles */
+    .question-item {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .question-item.inactive {
+      opacity: 0.5;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      color: var(--text-light);
+      font-size: 16px;
+      flex: 1;
+    }
+
+    .question-answer {
+      background: var(--accent);
+      color: var(--bg-dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-left: 12px;
+    }
+
+    .question-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .question-status.active {
+      color: var(--success);
+    }
+
+    .btn-toggle {
+      background: var(--text-muted);
+      color: white;
+    }
+
+    .btn-toggle.active {
+      background: var(--success);
+    }
+
+    /* Add question form */
+    .add-form {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .add-form h3 {
+      margin-bottom: 16px;
+      color: var(--accent);
+    }
+
+    .add-form-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .add-form-row input[type="text"] {
+      flex: 1;
+    }
+
+    .add-form-row input[type="number"] {
+      width: 100px;
+    }
+
+    .add-form input {
+      padding: 10px;
+      border: 1px solid var(--bg-dark);
+      border-radius: 6px;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    .btn-add {
+      background: var(--success);
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-add:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Login View -->
+    <div id="login-view">
+      <div class="form-card" style="max-width: 400px; margin: 100px auto;">
+        <h2 style="text-align: center; margin-bottom: 24px;">Admin Login</h2>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary">Login</button>
+          <p id="login-error" style="color: #ff6b6b; text-align: center; margin-top: 12px; display: none;">
+            Invalid username or password
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin View -->
+    <div id="admin-view" class="hidden">
+      <div class="admin-header">
+        <h1>Admin Panel</h1>
+        <button class="logout-btn" id="logout-btn">Logout</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-value" id="message-count">0</div>
+          <div class="stat-label">Messages</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="question-count">0</div>
+          <div class="stat-label">Questions</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="messages">Messages</button>
+        <button class="tab-btn" data-tab="questions">Trivia Questions</button>
+      </div>
+
+      <!-- Messages Tab -->
+      <div id="messages-tab" class="tab-content active">
+        <div id="messages-list">
+          <p class="no-messages">Loading messages...</p>
+        </div>
+      </div>
+
+      <!-- Questions Tab -->
+      <div id="questions-tab" class="tab-content">
+        <div class="add-form">
+          <h3>Add New Question</h3>
+          <div class="add-form-row">
+            <input type="text" id="new-question-text" placeholder="Question text (e.g., What % of babies...?)">
+            <input type="number" id="new-question-answer" placeholder="Answer %" min="0" max="100">
+          </div>
+          <button class="btn-add" onclick="addNewQuestion()">Add Question</button>
+        </div>
+
+        <div id="questions-list">
+          <p class="no-messages">Loading questions...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CREDENTIALS = { username: 'ava', password: 'bopbopbop' };
+    let isLoggedIn = sessionStorage.getItem('adminLoggedIn') === 'true';
+
+    // Elements
+    const loginView = document.getElementById('login-view');
+    const adminView = document.getElementById('admin-view');
+    const loginForm = document.getElementById('login-form');
+    const loginError = document.getElementById('login-error');
+    const logoutBtn = document.getElementById('logout-btn');
+    const messagesList = document.getElementById('messages-list');
+    const messageCount = document.getElementById('message-count');
+    const questionCount = document.getElementById('question-count');
+    const questionsList = document.getElementById('questions-list');
+
+    // Check login state
+    function checkAuth() {
+      if (isLoggedIn) {
+        loginView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        loadMessages();
+        loadQuestions();
+      } else {
+        loginView.classList.remove('hidden');
+        adminView.classList.add('hidden');
+      }
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabName = btn.dataset.tab;
+
+        // Update button states
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Update content visibility
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.getElementById(`${tabName}-tab`).classList.add('active');
+      });
+    });
+
+    // Login
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      if (username === CREDENTIALS.username && password === CREDENTIALS.password) {
+        isLoggedIn = true;
+        sessionStorage.setItem('adminLoggedIn', 'true');
+        loginError.style.display = 'none';
+        checkAuth();
+      } else {
+        loginError.style.display = 'block';
+      }
+    });
+
+    // Logout
+    logoutBtn.addEventListener('click', () => {
+      isLoggedIn = false;
+      sessionStorage.removeItem('adminLoggedIn');
+      checkAuth();
+    });
+
+    // Load messages
+    async function loadMessages() {
+      try {
+        const res = await fetch('/api/messages');
+        const messages = await res.json();
+        messageCount.textContent = messages.length;
+        renderMessages(messages);
+      } catch (err) {
+        messagesList.innerHTML = '<p class="no-messages">Failed to load messages</p>';
+      }
+    }
+
+    // Render messages
+    function renderMessages(messages) {
+      if (messages.length === 0) {
+        messagesList.innerHTML = '<p class="no-messages">No messages yet</p>';
+        return;
+      }
+
+      messagesList.innerHTML = messages.map(msg => `
+        <div class="message-item" data-id="${msg.id}">
+          <div class="message-view">
+            <div class="message-header">
+              <div>
+                <span class="message-author">${escapeHtml(msg.name)}</span>
+                <div class="message-date">${new Date(msg.created_at).toLocaleString()}</div>
+              </div>
+            </div>
+            <div class="message-content">${escapeHtml(msg.message)}</div>
+            <div class="message-actions">
+              <button class="btn-small btn-edit" onclick="editMessage(${msg.id})">Edit</button>
+              <button class="btn-small btn-delete" onclick="deleteMessage(${msg.id})">Delete</button>
+            </div>
+          </div>
+          <div class="edit-form" id="edit-form-${msg.id}">
+            <input type="text" id="edit-name-${msg.id}" value="${escapeHtml(msg.name)}" placeholder="Name">
+            <textarea id="edit-message-${msg.id}" placeholder="Message">${escapeHtml(msg.message)}</textarea>
+            <div class="message-actions">
+              <button class="btn-small btn-save" onclick="saveMessage(${msg.id})">Save</button>
+              <button class="btn-small btn-cancel" onclick="cancelEdit(${msg.id})">Cancel</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Edit message
+    function editMessage(id) {
+      const item = document.querySelector(`.message-item[data-id="${id}"]`);
+      item.querySelector('.message-view').style.display = 'none';
+      item.querySelector('.edit-form').classList.add('active');
+    }
+
+    // Cancel edit
+    function cancelEdit(id) {
+      const item = document.querySelector(`.message-item[data-id="${id}"]`);
+      item.querySelector('.message-view').style.display = 'block';
+      item.querySelector('.edit-form').classList.remove('active');
+    }
+
+    // Save message
+    async function saveMessage(id) {
+      const name = document.getElementById(`edit-name-${id}`).value.trim();
+      const message = document.getElementById(`edit-message-${id}`).value.trim();
+
+      if (!name || !message) {
+        alert('Name and message are required');
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/messages/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, message })
+        });
+
+        if (res.ok) {
+          loadMessages();
+        } else {
+          alert('Failed to update message');
+        }
+      } catch (err) {
+        alert('Failed to update message');
+      }
+    }
+
+    // Delete message
+    async function deleteMessage(id) {
+      if (!confirm('Are you sure you want to delete this message?')) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/messages/${id}`, {
+          method: 'DELETE'
+        });
+
+        if (res.ok) {
+          loadMessages();
+        } else {
+          alert('Failed to delete message');
+        }
+      } catch (err) {
+        alert('Failed to delete message');
+      }
+    }
+
+    // ========== Questions ==========
+
+    // Load questions
+    async function loadQuestions() {
+      try {
+        const res = await fetch('/api/questions');
+        const questions = await res.json();
+        const activeCount = questions.filter(q => q.active).length;
+        questionCount.textContent = activeCount;
+        renderQuestions(questions);
+      } catch (err) {
+        questionsList.innerHTML = '<p class="no-messages">Failed to load questions</p>';
+      }
+    }
+
+    // Render questions
+    function renderQuestions(questions) {
+      if (questions.length === 0) {
+        questionsList.innerHTML = '<p class="no-messages">No questions yet</p>';
+        return;
+      }
+
+      questionsList.innerHTML = questions.map(q => `
+        <div class="question-item ${q.active ? '' : 'inactive'}" data-id="${q.id}">
+          <div class="question-view">
+            <div class="question-header">
+              <span class="question-text">${escapeHtml(q.text)}</span>
+              <span class="question-answer">${q.answer}%</span>
+            </div>
+            <div class="question-status ${q.active ? 'active' : ''}">${q.active ? 'Active' : 'Inactive'}</div>
+            <div class="message-actions">
+              <button class="btn-small btn-toggle ${q.active ? 'active' : ''}" onclick="toggleQuestion(${q.id}, ${q.active ? 0 : 1})">
+                ${q.active ? 'Disable' : 'Enable'}
+              </button>
+              <button class="btn-small btn-edit" onclick="editQuestion(${q.id})">Edit</button>
+              <button class="btn-small btn-delete" onclick="deleteQuestion(${q.id})">Delete</button>
+            </div>
+          </div>
+          <div class="edit-form" id="edit-question-form-${q.id}">
+            <input type="text" id="edit-question-text-${q.id}" value="${escapeHtml(q.text)}" placeholder="Question">
+            <input type="number" id="edit-question-answer-${q.id}" value="${q.answer}" min="0" max="100" placeholder="Answer %">
+            <div class="message-actions">
+              <button class="btn-small btn-save" onclick="saveQuestion(${q.id}, ${q.active})">Save</button>
+              <button class="btn-small btn-cancel" onclick="cancelQuestionEdit(${q.id})">Cancel</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Add new question
+    async function addNewQuestion() {
+      const text = document.getElementById('new-question-text').value.trim();
+      const answer = parseInt(document.getElementById('new-question-answer').value);
+
+      if (!text || isNaN(answer)) {
+        alert('Question text and answer are required');
+        return;
+      }
+
+      if (answer < 0 || answer > 100) {
+        alert('Answer must be between 0 and 100');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/questions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, answer })
+        });
+
+        if (res.ok) {
+          document.getElementById('new-question-text').value = '';
+          document.getElementById('new-question-answer').value = '';
+          loadQuestions();
+        } else {
+          alert('Failed to add question');
+        }
+      } catch (err) {
+        alert('Failed to add question');
+      }
+    }
+
+    // Edit question
+    function editQuestion(id) {
+      const item = document.querySelector(`.question-item[data-id="${id}"]`);
+      item.querySelector('.question-view').style.display = 'none';
+      item.querySelector('.edit-form').classList.add('active');
+    }
+
+    // Cancel question edit
+    function cancelQuestionEdit(id) {
+      const item = document.querySelector(`.question-item[data-id="${id}"]`);
+      item.querySelector('.question-view').style.display = 'block';
+      item.querySelector('.edit-form').classList.remove('active');
+    }
+
+    // Save question
+    async function saveQuestion(id, active) {
+      const text = document.getElementById(`edit-question-text-${id}`).value.trim();
+      const answer = parseInt(document.getElementById(`edit-question-answer-${id}`).value);
+
+      if (!text || isNaN(answer)) {
+        alert('Question text and answer are required');
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/questions/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, answer, active })
+        });
+
+        if (res.ok) {
+          loadQuestions();
+        } else {
+          alert('Failed to update question');
+        }
+      } catch (err) {
+        alert('Failed to update question');
+      }
+    }
+
+    // Toggle question active status
+    async function toggleQuestion(id, newActive) {
+      try {
+        // First get current question data
+        const questions = await (await fetch('/api/questions')).json();
+        const question = questions.find(q => q.id === id);
+
+        if (!question) {
+          alert('Question not found');
+          return;
+        }
+
+        const res = await fetch(`/api/questions/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: question.text, answer: question.answer, active: newActive })
+        });
+
+        if (res.ok) {
+          loadQuestions();
+        } else {
+          alert('Failed to toggle question');
+        }
+      } catch (err) {
+        alert('Failed to toggle question');
+      }
+    }
+
+    // Delete question
+    async function deleteQuestion(id) {
+      if (!confirm('Are you sure you want to delete this question?')) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/questions/${id}`, {
+          method: 'DELETE'
+        });
+
+        if (res.ok) {
+          loadQuestions();
+        } else {
+          alert('Failed to delete question');
+        }
+      } catch (err) {
+        alert('Failed to delete question');
+      }
+    }
+
+    // Escape HTML
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Initialize
+    checkAuth();
+  </script>
+</body>
+</html>

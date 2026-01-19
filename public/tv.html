@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ava's Birthday Celebration</title>
+  <link rel="stylesheet" href="/css/styles.css?v=11">
+</head>
+<body>
+  <!-- Slideshow Mode -->
+  <div id="slideshow-mode" class="tv-container">
+    <div class="media-display" id="media-container">
+      <p style="color: #666; font-size: 24px;">Loading backgrounds...</p>
+    </div>
+
+    <!-- Floating photos are dynamically added here by JavaScript -->
+
+    <div class="message-overlay" id="message-overlay">
+      <div class="message-name" id="message-name"></div>
+      <div class="message-text" id="message-text"></div>
+    </div>
+
+    <div class="qr-overlay" id="qr-overlay">
+      <img id="qr-code" alt="QR Code">
+      <p>Scan to leave a message!</p>
+    </div>
+  </div>
+
+  <!-- Game Mode -->
+  <div id="game-mode" class="tv-game-container hidden">
+    <div class="tv-game-header">
+      <h1>Baby Trivia</h1>
+      <div id="tv-round-info" style="font-size: 24px; color: var(--text-muted);"></div>
+    </div>
+
+    <div class="tv-game-content">
+      <div class="tv-question-area">
+        <div id="tv-phase-display">
+          <!-- Dynamic content based on phase -->
+        </div>
+      </div>
+
+      <div class="tv-leaderboard">
+        <h2>Leaderboard</h2>
+        <div id="tv-leaderboard-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="background-music"></audio>
+
+  <script src="/js/tv.js?v=11"></script>
+</body>
+</html>

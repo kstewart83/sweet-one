@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ava's Birthday - Leave a Message</title>
+  <link rel="stylesheet" href="/css/styles.css?v=2">
+</head>
+<body>
+  <div class="mobile-container">
+    <!-- Guestbook Form -->
+    <div id="form-view">
+      <header class="header">
+        <h1>Happy Birthday Ava!</h1>
+        <p>Leave a birthday message</p>
+      </header>
+
+      <div class="form-card">
+        <form id="guestbook-form">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Enter your name"
+              required
+              autocomplete="name"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="message">Birthday Message</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Write your birthday wishes for Ava..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submit-btn">
+            Send Message
+          </button>
+        </form>
+
+        <div class="slideshow-link">
+          <span>or</span>
+          <button id="slideshow-btn-main" class="btn-link">
+            View Slideshow
+          </button>
+        </div>
+
+        <a href="/game" class="btn btn-game">Play Trivia!</a>
+      </div>
+    </div>
+
+    <!-- Thank You View -->
+    <div id="thank-you-view" class="hidden">
+      <div class="thank-you">
+        <h2>Thank You!</h2>
+        <p>Your message will appear on the TV shortly.</p>
+
+        <button id="slideshow-btn" class="btn btn-slideshow">
+          View Slideshow!
+        </button>
+
+        <a href="/game" class="btn btn-game">Play Trivia!</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slideshow View (fullscreen) -->
+  <div id="slideshow-view" class="slideshow-container hidden">
+    <button id="slideshow-close" class="slideshow-close">&times;</button>
+
+    <audio id="slideshow-music" loop></audio>
+
+    <div id="slideshow-photos"></div>
+
+    <div id="slideshow-message" class="slideshow-message">
+      <div class="slideshow-message-name" id="slideshow-message-name"></div>
+      <div class="slideshow-message-text" id="slideshow-message-text"></div>
+    </div>
+  </div>
+
+  <script src="/js/guestbook.js?v=4"></script>
+</body>
+</html>

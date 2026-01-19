@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baby Trivia - Ava's Birthday</title>
+  <link rel="stylesheet" href="/css/styles.css?v=2">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <h1>Baby Trivia</h1>
+      <div id="round-info"></div>
+    </header>
+
+    <!-- Join View -->
+    <div id="join-view" class="game-card">
+      <div class="lobby-container">
+        <h2>Join the Game</h2>
+        <div class="form-group">
+          <label for="player-name">Your Name</label>
+          <input
+            type="text"
+            id="player-name"
+            placeholder="Enter your name"
+            required
+          >
+        </div>
+        <button id="join-btn" class="btn btn-primary">Join Game</button>
+      </div>
+    </div>
+
+    <!-- Lobby View -->
+    <div id="lobby-view" class="game-card hidden">
+      <div class="lobby-container">
+        <h2>Game Lobby</h2>
+        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px;">
+          Waiting for players to join...
+        </p>
+        <div id="lobby-players" class="player-list"></div>
+        <p class="waiting-message">Anyone can start when ready!</p>
+        <button id="start-btn" class="btn btn-primary">Start Game</button>
+      </div>
+    </div>
+
+    <!-- Answer View (multiple choice) -->
+    <div id="answer-view" class="game-card hidden">
+      <div class="question-text" id="answer-question"></div>
+      <div class="timer" id="answer-timer">15</div>
+      <div class="choice-buttons" id="choice-buttons">
+        <button class="btn-choice" data-index="0"></button>
+        <button class="btn-choice" data-index="1"></button>
+        <button class="btn-choice" data-index="2"></button>
+        <button class="btn-choice" data-index="3"></button>
+      </div>
+    </div>
+
+    <!-- Waiting for Others View (after answering) -->
+    <div id="waiting-answer-view" class="game-card hidden">
+      <div class="question-text" id="waiting-answer-question"></div>
+      <div class="timer" id="waiting-answer-timer">15</div>
+      <p class="answer-locked-message">Answer locked in!</p>
+      <p class="waiting-others">Waiting for other players...</p>
+    </div>
+
+    <!-- Reveal View -->
+    <div id="reveal-view" class="game-card hidden">
+      <div class="reveal-container">
+        <div class="question-text" id="reveal-question"></div>
+        <div class="reveal-answer"><span id="reveal-answer">0</span>%</div>
+        <div id="reveal-result" class="reveal-result"></div>
+      </div>
+    </div>
+
+    <!-- Finished View -->
+    <div id="finished-view" class="game-card hidden">
+      <div style="text-align: center;">
+        <h2 style="font-size: 32px; margin-bottom: 20px;">Game Over!</h2>
+        <div id="final-results"></div>
+        <p style="color: var(--text-muted); margin-top: 20px; font-size: 14px;">
+          Press below to return to lobby. New players can join!
+        </p>
+        <button id="play-again-btn" class="btn btn-primary" style="margin-top: 12px;">
+          Play Again
+        </button>
+      </div>
+    </div>
+
+    <!-- Leaderboard (always visible during game) -->
+    <div id="leaderboard-card" class="game-card hidden">
+      <div class="leaderboard">
+        <h3>Leaderboard</h3>
+        <div id="leaderboard-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/game.js?v=2"></script>
+</body>
+</html>
